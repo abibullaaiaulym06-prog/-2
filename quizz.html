@@ -1,0 +1,201 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="quiz-container">
+
+    <!-- HEADER -->
+    <div class="quiz-header">
+        <h1>Онлайн диагностика</h1>
+        <p>Сұрақтарға жауап беріңіз, біз сізге ұсыныс береміз</p>
+    </div>
+
+    <form id="quizForm">
+
+        <!-- 1 -->
+        <div class="question">
+            <p>1. Тісіңіз ауыра ма?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q1" value="pain">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="question">
+            <p>2. Қан кету бар ма?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q2" value="gum">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="question">
+            <p>3. Тісіңіз сарғайған ба?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q3" value="white">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="question">
+            <p>4. Тісіңіз қисық па?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q4" value="braces">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="question">
+            <p>5. Тісіңіз сынған ба?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q5" value="restore">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="question">
+            <p>6. Ауызда жағымсыз иіс бар ма?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q6" value="clean">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q6" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="question">
+            <p>7. Сезімталдық бар ма?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q7" value="treatment">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="question">
+            <p>8. Тамақ шайнау қиын ба?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q8" value="implant">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q8" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="question">
+            <p>9. Тісіңізде дақтар бар ма?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q9" value="white">
+                    <span>Иә</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q9" value="no">
+                    <span>Жоқ</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="question">
+            <p>10. Соңғы тексеріс қашан болды?</p>
+            <div class="answers">
+                <label class="option">
+                    <input type="radio" name="q10" value="long">
+                    <span>Ұзақ уақыт бұрын</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q10" value="recent">
+                    <span>Жақында</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- BUTTON -->
+        <button type="button" onclick="showResult()" class="btn-main">
+            Жіберу
+        </button>
+
+    </form>
+
+    <!-- RESULT -->
+    <div id="result" class="result-box"></div>
+
+</div>
+
+<script>
+function showResult() {
+    let answers = document.querySelectorAll('input:checked');
+
+    if (answers.length < 10) {
+        alert("Барлық сұраққа жауап беріңіз!");
+        return;
+    }
+
+    let text = "Сізге ұсыныс: ";
+
+    answers.forEach(a => {
+        if (a.value === "pain") text = "Терапия қажет";
+        if (a.value === "clean") text = "Гигиена қажет";
+        if (a.value === "white") text = "Отбеливание қажет";
+        if (a.value === "braces") text = "Брекет ұсынылады";
+        if (a.value === "implant") text = "Имплантация қажет";
+    });
+
+    document.getElementById("result").innerHTML = text;
+}
+</script>
+
+{% endblock %}

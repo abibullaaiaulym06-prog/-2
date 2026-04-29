@@ -1,0 +1,19 @@
+{% extends 'main/base.html' %}
+{% url 'main:register' %}
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="username" placeholder="Логин">
+    <input type="password" name="password" placeholder="Пароль">
+
+    <button type="submit">Кіру</button>
+</form>
+
+<p>
+    Аккаунт жоқ па?
+    <a href="{% url 'main:register' %}">Тіркелу</a>
+</p>
+
+{% endblock %}

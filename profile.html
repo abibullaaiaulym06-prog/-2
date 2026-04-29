@@ -1,0 +1,18 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="profile-card">
+        <h2>Профиль</h2>
+
+        <p><b>Логин:</b> {{ user.username }}</p>
+        <p><b>Email:</b> {{ user.email }}</p>
+
+        <a href="{% url 'logout' %}" class="logout-btn">Шығу</a>
+    </div>
+
+</div>
+
+{% endblock %}

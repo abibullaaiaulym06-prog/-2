@@ -1,0 +1,50 @@
+{% extends 'main/base.html' %}
+{% url 'main:login' %}
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+        <h2>Тіркелу</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Логин" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" id="password" name="password" placeholder="Пароль" required>
+
+            <!-- PASSWORD STRENGTH -->
+            <div id="strength-text">Пароль: әлсіз</div>
+
+            <button type="submit">Тіркелу</button>
+        </form>
+
+        <p>Аккаунт бар ма? <a href="{% url 'login' %}">Кіру</a></p>
+    </div>
+
+</div>
+
+<script>
+const pass = document.getElementById("password");
+const text = document.getElementById("strength-text");
+
+pass.addEventListener("input", () => {
+    let val = pass.value;
+
+    if (val.length < 6) {
+        text.innerHTML = "Пароль: әлсіз";
+        text.style.color = "red";
+    } else if (val.match(/[0-9]/) && val.match(/[A-Z]/)) {
+        text.innerHTML = "Пароль: күшті";
+        text.style.color = "green";
+    } else {
+        text.innerHTML = "Пароль: орташа";
+        text.style.color = "orange";
+    }
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block body_class %}services{% endblock %}
+
+{% block content %}
+
+<div class="services-container">
+<div class="services-title">
+    <h1>Наши услуги</h1>
+    <p>Полный спектр стоматологических услуг с современными технологиями</p>
+</div>
+    <div class="services-header">
+        <h1>Услуги и цены</h1>
+
+        <button onclick="scrollToBooking()" class="btn-main">
+            Записаться на приём
+        </button>
+    </div>
+
+   <div class="services-grid">
+        <div class="service-card highlight">
+            <div class="icon">⭐</div>
+            <h3>Первая консультация</h3>
+            <p>Бесплатно</p>
+        </div>
+        <div class="service-card" data-type="treatment">
+            <div class="icon">🦷</div>
+            <h3>Терапия</h3>
+            <p>Лечение зубов</p>
+        </div>
+
+        <div class="service-card" data-type="clean">
+            <div class="icon">🦷</div>
+            <h3>Гигиена</h3>
+            <p>Чистка зубов</p>
+        </div>
+
+        <div class="service-card" data-type="kids">
+            <div class="icon">🦷</div>
+            <h3>Детская стоматология</h3>
+            <p>Лечение детей</p>
+        </div>
+
+        <!-- PDF -->
+
+
+
+        <div class="service-card"><div class="icon">🦷</div><h3>Ортодонтия</h3><p>Корректируем неправильный прикус и расположение зубов с помощью брекетов.</p></div>
+
+<div class="service-card"><div class="icon">🦷</div><h3>Реставрация</h3><p>Восстанавливаем анатомическую форму зубов и придаем ей натуральный цвет.</p></div>
+
+<div class="service-card"><div class="icon">🦷</div><h3>Ортопедия</h3><p>Восстанавливаем или заменяем зубной ряд с помощью протезов.</p></div>
+
+<div class="service-card"><div class="icon">🦷</div><h3>Виниры</h3><p>Создаем белоснежную улыбку с помощью несъемных накладок.</p></div>
+
+<div class="service-card"><div class="icon">🦷</div><h3>Установка брекетов </h3><p>Леченые зубов</p></div>
+
+<div class="service-card"><div class="icon">🦷</div><h3>Отбеливание</h3><p>Белые зубы</p></div>
+
+<div class="service-card highlight"><div class="icon">🦷</div><h3>Имплантация</h3><p>Устанавливаем импланты и натуральные коронки на пустое место зубного ряда.</p></div>
+<div class="service-card">
+            <a href="{% static 'main/files/prices.pdf' %}" download>
+                <div class="icon">📄</div>
+                <h3>Все цены</h3>
+            </a>
+        </div>
+    </div>
+    <!-- ФОРМА -->
+    <div id="booking" class="booking-section">
+
+        <div class="booking-left">
+            <h2>Запишитесь на приём</h2>
+            <p>Оставьте заявку и мы свяжемся с вами</p>
+        </div>
+
+        <div class="booking-form">
+            <input placeholder="Имя">
+            <input placeholder="+7 999 999 99 99">
+
+            <select>
+                <option>Выберите услугу</option>
+                <option>Гигиена</option>
+                <option>Терапия</option>
+                <option>Имплантация</option>
+                <option>Отбеливание</option>
+                <option>Установка брекетов</option>
+                <option>Виниры</option>
+                 <option>Ортопедия</option>
+                <option>Реставрация</option>
+                <option>Ортодонтия</option>
+            </select>
+
+            <!-- МАҢЫЗДЫ -->
+            <button type="button" onclick="bookNow()" class="btn-main">
+                Записаться
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- УВЕДОМЛЕНИЕ -->
+<div id="success-msg" class="success-msg">
+    ✅ Вы успешно записались!
+</div>
+
+{% endblock %}

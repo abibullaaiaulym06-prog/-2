@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>NovaDental | Analysis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f172a;
+  color:#fff;
+  padding:40px;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+}
+
+h2{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-bottom:40px;
+}
+
+.stat-card{
+  background:#1e293b;
+  padding:20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+.stat-card h3{
+  margin:10px 0 0;
+  font-size:24px;
+  color:#3b82f6;
+}
+
+.chart-box{
+  background:#1e293b;
+  padding:25px;
+  border-radius:20px;
+  margin-bottom:30px;
+}
+
+button{
+  padding:12px 20px;
+  background:#ef4444;
+  border:none;
+  border-radius:15px;
+  color:#fff;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#dc2626;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📊 NovaDental Registration Analytics</h2>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <p>Тіркелген қолданушылар</p>
+    <h3 id="totalUsers">0</h3>
+  </div>
+
+  <div class="stat-card">
+    <p>Жалпы қате саны</p>
+    <h3 id="totalErrors">0</h3>
+  </div>
+
+  <div class="stat-card">
+    <p>Орташа уақыт (сек)</p>
+    <h3 id="avgTime">0</h3>
+  </div>
+
+  <div class="stat-card">
+    <p>Орташа пароль күші</p>
+    <h3 id="avgStrength">0</h3>
+  </div>
+</div>
+
+<div class="chart-box">
+  <canvas id="usersChart"></canvas>
+</div>
+
+<div class="chart-box">
+  <canvas id="errorsChart"></canvas>
+</div>
+
+<button onclick="clearStats()">Статистиканы тазалау</button>
+
+</div>
+
+<script>
+
+const stats = JSON.parse(localStorage.getItem("analysisStats") || "{}");
+
+let totalUsers = stats.totalUsers || 0;
+let totalErrors = stats.totalErrors || 0;
+let avgTime = 0;
+let avgStrength = 0;
+
+if(totalUsers > 0){
+  avgTime = (stats.totalTime / totalUsers).toFixed(2);
+  avgStrength = (stats.passwordStrengthSum / totalUsers).toFixed(2);
+}
+
+document.getElementById("totalUsers").textContent = totalUsers;
+document.getElementById("totalErrors").textContent = totalErrors;
+document.getElementById("avgTime").textContent = avgTime;
+document.getElementById("avgStrength").textContent = avgStrength + " / 4";
+
+/* ===== USERS BAR CHART ===== */
+
+new Chart(document.getElementById("usersChart"), {
+  type: 'bar',
+  data: {
+    labels: ['Тіркелгендер'],
+    datasets: [{
+      label: 'Қолданушылар саны',
+      data: [totalUsers],
+      backgroundColor: '#3b82f6'
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { display: false }
+    }
+  }
+});
+
+/* ===== ERRORS PIE CHART ===== */
+
+new Chart(document.getElementById("errorsChart"), {
+  type: 'pie',
+  data: {
+    labels: ['Қате саны', 'Сәтті тіркелу'],
+    datasets: [{
+      data: [totalErrors, totalUsers],
+      backgroundColor: ['#ef4444','#22c55e']
+    }]
+  }
+});
+
+/* ===== CLEAR ===== */
+
+function clearStats(){
+  localStorage.removeItem("analysisStats");
+  location.reload();
+}
+
+</script>
+
+</body>
+</html>
